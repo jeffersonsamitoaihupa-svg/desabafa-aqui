@@ -286,37 +286,3 @@ if __name__=="__main__":
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
 
-# ===== CEO AUTO-RECONHECIDO - SEM PRECISAR INSCREVER SEMPRE =====
-from datetime import timedelta
-app.permanent_session_lifetime = timedelta(days=30)
-
-# Quando faz login, fica logado 30 dias
-@app.before_request
-def manter_logado():
-    session.permanent = True
-
-@app.route("/ceo")
-def pagina_ceo():
-    if logado() == "Jeff Aihupa":
-        return header() + """<div class="card" style="text-align:center;border:3px solid gold;background:#FFF0F5;">
-        <div style="font-size:50px">😎</div>
-        <h2 style="color:#FF5C8A">Bem-vindo, CEO Jeff Aihupa!</h2>
-        <p>✅ Tu estás identificado como CEO.</p>
-        <p>Não precisas criar conta de novo. A tua conta já é a de CEO.</p>
-        <a href="/membros" class="btn btn-p">👥 Ver Membros</a>
-        <a href="/mensagens" class="btn btn-g">💬 Ver Mensagens</a>
-        </div>""" + footer()
-    return header() + """<div class="card" style="text-align:center">
-    <div style="font-size:50px">😎</div>
-    <h2>Entrar como CEO</h2>
-    <p>Se és o Jeff Aihupa, entra com o teu nome e senha de sempre.</p>
-    <form action="/entrar" method="post" enctype="multipart/form-data">
-    <input name="nome" class="input" value="Jeff Aihupa" readonly>
-    <input name="senha" type="password" class="input" placeholder="Tua palavra-passe de CEO" required>
-    <select name="genero" class="input"><option>👦 Masculino</option></select>
-    <input name="telefone" class="input" placeholder="Teu telemóvel" required>
-    <button class="btn btn-p" style="width:100%;background:#FF5C8A">😎 Entrar como CEO</button>
-    </form>
-    <p><small>O nome já vem preenchido. Só precisas da senha + telemóvel.</small></p>
-    </div>""" + footer()
-
