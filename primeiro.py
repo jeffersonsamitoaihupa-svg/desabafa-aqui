@@ -282,7 +282,15 @@ def ceo():
 def apagar(pid):
     if logado()!="Jeff Aihupa": return redirect("/")
     db().execute("DELETE FROM posts WHERE id=?",(pid,)); db().execute("DELETE FROM comentarios WHERE post_id=?",(pid,)); db().commit(); return redirect("/ceo")
-if __name__=="__main__":
+ _orig_header = header
+def header():
+    h = _orig_header()
+    if logado()=="Jeff Aihupa":
+        return '<div style="background:#FFD700; color:black; text-align:center; padding:10px; font-weight:bold;">😎 CEO LOGADO - Jeff Aihupa</div>' + h
+    return h
+    if __name__=="__main__":
+
+   
     port = int(os.environ.get("PORT", 5000))
     app.run(host="0.0.0.0", port=port)
 
