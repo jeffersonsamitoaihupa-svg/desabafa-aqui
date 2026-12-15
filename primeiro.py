@@ -282,12 +282,21 @@ def ceo():
 def apagar(pid):
     if logado()!="Jeff Aihupa": return redirect("/")
     db().execute("DELETE FROM posts WHERE id=?",(pid,)); db().execute("DELETE FROM comentarios WHERE post_id=?",(pid,)); db().commit(); return redirect("/ceo")
- _orig_header = header
-def header():
-    h = _orig_header()
-    if logado()=="Jeff Aihupa":
-        return '<div style="background:#FFD700; color:black; text-align:center; padding:10px; font-weight:bold;">😎 CEO LOGADO - Jeff Aihupa</div>' + h
-    return h
+
+@app.after_request
+def ceo_e_rosa(response):
+    try:
+        if 'text/html' in response.content_type:
+            dados = response.get_data()
+            dados = dados.replace(b'#6C5CE7', b'#FF4FA3')
+            dados = dados.replace(b'#6c5ce7', b'#FF4FA3')
+            if logado()=="Jeff Aihupa" and b'<body>' in dados:
+                faixa = b'<div style="background:#FFD700;color:black;text-align:center;padding:12px;font-weight:bold;font-size:16px;">😎 CEO LOGADO - Jeff Aihupa | Bem-vindo CEO</div>'
+                dados = dados.replace(b'<body>', b'<body>' + faixa, 1)
+            response.set_data(dados)
+    except:
+        pass
+    return response
     if __name__=="__main__":
 
    
