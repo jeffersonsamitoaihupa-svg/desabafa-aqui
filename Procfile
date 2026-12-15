@@ -1,1 +1,1 @@
-web: gunicorn primeiro:app
+web: gunicorn app:app
