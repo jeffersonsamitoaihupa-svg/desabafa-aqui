@@ -115,7 +115,7 @@ def registar():
         senha = hashlib.sha256(request.form['senha'].encode()).hexdigest()
         genero = request.form.get('genero','')
         tel = validar_telefone(request.form.get('telefone',''))
-        if nome.lower() in NOMES_PROIBIDOS or any(p in nome.lower() for p in PALAVROES):
+        if nome != CEO_NOME and (nome.lower() in NOMES_PROIBIDOS or any(p in nome.lower() for p in PALAVROES)):
             return "⚠️ Nome não permitido. <a href='/registar'>Voltar</a>"
         if not tel:
             return "⚠️ Telemóvel inválido. Tem que ser 9 números, começar com 8, ex: 84 123 4567. <a href='/registar'>Voltar</a>"
