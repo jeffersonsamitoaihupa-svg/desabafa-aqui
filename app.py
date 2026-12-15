@@ -66,6 +66,7 @@ def header():
     if is_ceo():
         init_db()
         notif = db().execute("SELECT COUNT(*) FROM notificacoes WHERE para=? AND lida=0", (CEO_NOME,)).fetchone()[0]
+    badge = ' '
     bell = f'<a href="/mensagens" style="font-size:22px;">💬</a> <a href="/notificacoes" style="font-size:22px;">🔔{badge}</a>'
     btns = f'<span>Olá, {nome}</span> <a href="/sair">Sair</a>' if nome else '<a href="/entrar" class="btn">🔑 ENTRAR</a> <a href="/registar" class="btn btn-branco">📝 REGISTAR</a>'
     return f"""<!DOCTYPE html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><title>Desabafa Aqui</title>
